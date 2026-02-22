@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Parabéns 🎉</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      height: 100dvh;
+      background: #d60000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .gift {
+      font-size: clamp(80px, 25vw, 140px);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .message {
+      margin-top: 24px;
+      font-size: clamp(28px, 8vw, 48px);
+      font-weight: bold;
+      color: white;
+      opacity: 0;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .show {
+      opacity: 1;
+      animation: jump 0.8s ease;
+    }
+
+    @keyframes jump {
+      0% { transform: translateY(40px); }
+      40% { transform: translateY(-30px); }
+      70% { transform: translateY(10px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="gift" onclick="openGift()">🎁</div>
+    <div id="msg" class="message">PARABÉNS THELMINHA!</div>
+  </div>
+
+  <script>
+    let opened = false;
+
+    function openGift() {
+      if (opened) return;
+
+      const msg = document.getElementById("msg");
+      msg.classList.add("show");
+      opened = true;
+    }
+  </script>
+
+</body>
+</html>
